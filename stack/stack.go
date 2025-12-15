@@ -13,12 +13,12 @@ func Initialize() *Stack {
 }
 
 type Node struct {
-	Data any
+	Data int
 	Prev *Node
 	Next *Node
 }
 
-func (st *Stack) Push(data any) {
+func (st *Stack) Push(data int) {
 	newNode := Node{
 		Data: data,
 	}
@@ -42,4 +42,15 @@ func (st *Stack) Show() {
 		fmt.Println("Data : ", ptr.Data)
 		ptr = ptr.Prev
 	}
+}
+
+func (st *Stack) IsEmpty() bool {
+	return st.Top.Prev == nil
+}
+
+func (st *Stack) Peek() *Node {
+	if st.IsEmpty() {
+		return nil
+	}
+	return st.Top
 }
